@@ -1,0 +1,69 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "BioSET_Preprocessing"
+version = "0.1.0"
+description = "A pipeline for processing multivolumetric microscopy data to generate files needed for the BioSET web viewer."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "Chahat Kalsi", email = "chahat.kalsi@nyu.edu"},
+]
+keywords = ["microscopy", "volumetric", "image-processing", "zarr", "dask"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Image Processing",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+
+dependencies = [
+    "numpy",
+    "scipy",
+    "dask[array]",
+    "zarr==2.18.7",
+    "ome-zarr",
+    "matplotlib",
+    "cupy",
+    "ome-types"
+]
+
+[project.optional-dependencies]
+rechunk = [
+    "rechunker==0.5.4",
+]
+
+[project.scripts]
+bioset = "bioset_preprocessing.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Chahat08/BioSET_Preprocessing.git" 
+Documentation = "https://github.com/Chahat08/BioSET_Preprocessing.git#readme"
+Repository = "https://github.com/Chahat08/BioSET_Preprocessing"
+Issues = "https://github.com/Chahat08/BioSET_Preprocessing/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bioset_preprocessing"]
+
+[tool.black]
+line-length = 100
+target-version = ["py39", "py310", "py311", "py312"]
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "I", "N", "W", "UP"]
+ignore = ["E501"]  # Line too long (handled by black)
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_ignores = true
